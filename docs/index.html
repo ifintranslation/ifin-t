@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="IFIN — India & South Asia localization studio for short dramas, games and player support. Native translation, dubbing, UI/LQA and 24/7 support in Hindi, English[IN], Telugu, Marathi and Gujarati.">
+<title>IFIN — India & South Asia Localization Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/logo_favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@600&family=Noto+Sans+Telugu:wght@600&family=Noto+Sans+Gujarati:wght@600&display=swap">
+<style>
+  :root{
+    --ink:#0F1B33;
+    --body-c:#44536B;
+    --muted:#66748C;
+    --line:#E4EAF3;
+    --bg:#FFFFFF;
+    --bg-alt:#F5F8FC;
+    --brand:#2B49C6;
+    --brand-dark:#20369E;
+    --brand-tint:#EEF2FF;
+    --cyan:#0BA6C9;
+    --cyan-tint:#E7F7FB;
+    --saffron:#F59E0B;
+    --saffron-tint:#FEF3E2;
+    --navy:#0C1430;
+    --shadow-sm:0 1px 2px rgba(15,27,51,.06),0 1px 3px rgba(15,27,51,.08);
+    --shadow-md:0 4px 6px -1px rgba(15,27,51,.07),0 10px 24px -6px rgba(15,27,51,.1);
+    --shadow-lg:0 24px 60px -12px rgba(15,27,51,.18);
+    --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+    --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --r:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{background:var(--bg);color:var(--body-c);font-family:var(--sans);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:#CFE0FF}
+  h1,h2,h3{color:var(--ink);font-family:var(--display)}
+  img{max-width:100%}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+  .s-dev{font-family:"Noto Sans Devanagari",var(--sans)}
+  .s-tel{font-family:"Noto Sans Telugu",var(--sans)}
+  .s-guj{font-family:"Noto Sans Gujarati",var(--sans)}
+
+  /* ---------- top bar ---------- */
+  .topbar{background:var(--navy);color:#B9C4E2;font-size:13px;text-align:center;padding:8px 16px}
+  .topbar b{color:#fff;font-weight:600}
+  .topbar .sep{margin:0 10px;opacity:.4}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;gap:30px;height:72px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand img{height:44px;width:auto;display:block}
+  .brand-name{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.1em;color:var(--ink)}
+  .brand-name span{color:var(--brand)}
+  .nav-links{display:flex;gap:26px;margin-left:auto;align-items:center}
+  .nav-links a{color:var(--body-c);text-decoration:none;font-size:15px;font-weight:500;transition:color .18s}
+  .nav-links a:hover,.nav-links a:focus-visible{color:var(--brand)}
+  .nav-cta{padding:10px 20px;border-radius:10px;background:var(--brand);color:#fff!important;font-weight:600;font-size:14.5px;box-shadow:var(--shadow-sm);transition:background .18s,transform .18s}
+  .nav-cta:hover{background:var(--brand-dark);transform:translateY(-1px)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+  @media(max-width:920px){.nav-links a:not(.nav-cta){display:none}.nav-links{gap:0}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:linear-gradient(180deg,#F2F6FE 0%,#FFFFFF 90%);border-bottom:1px solid var(--line);overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-240px;top:-200px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(43,73,198,.10),transparent 65%)}
+  .hero::after{content:"";position:absolute;right:80px;bottom:-260px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(11,166,201,.10),transparent 65%)}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;padding:84px 0 88px}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);background:var(--brand-tint);border:1px solid #D6E0FB;border-radius:999px;padding:7px 16px;margin-bottom:24px}
+  .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--saffron)}
+  h1{font-size:clamp(36px,4.8vw,56px);font-weight:700;line-height:1.09;letter-spacing:-.015em;text-wrap:balance;max-width:16ch}
+  h1 .hl{color:var(--brand)}
+  h1 .amber{color:var(--saffron)}
+  .hero-sub{margin-top:22px;font-size:18px;max-width:54ch}
+  .hero-sub b{color:var(--ink);font-weight:600}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--sans);font-weight:600;font-size:16px;padding:15px 28px;border-radius:12px;text-decoration:none;cursor:pointer;border:0;transition:background .18s,transform .18s,box-shadow .18s}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px -6px rgba(43,73,198,.45)}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px)}
+  .btn-outline{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:var(--shadow-sm)}
+  .btn-outline:hover{border-color:#C6D2E8;transform:translateY(-2px)}
+  .hero-proof{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:30px;font-size:14px;color:var(--muted)}
+  .hero-proof span{display:inline-flex;align-items:center;gap:8px}
+  .hero-proof svg{flex:none}
+
+  /* hero visual card */
+  .order-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);padding:26px 26px 22px;max-width:430px;justify-self:end;width:100%}
+  .oc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .oc-title{font-family:var(--display);font-weight:600;font-size:16px;color:var(--ink)}
+  .oc-badge{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0E7C43;background:#E5F6EC;border-radius:999px;padding:4px 11px}
+  .oc-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line)}
+  .oc-row .lang{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--ink);font-size:15px}
+  .oc-glyph{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:17px;font-weight:600;color:var(--brand);background:var(--brand-tint)}
+  .oc-row:nth-child(odd) .oc-glyph{color:var(--cyan);background:var(--cyan-tint)}
+  .oc-meta{font-size:13px;color:var(--muted)}
+  .oc-foot{margin-top:14px;padding-top:16px;border-top:1px dashed #D5DEEC;display:flex;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--muted)}
+  .oc-foot b{color:var(--ink);font-family:var(--display);font-size:16px}
+  @media(max-width:920px){.hero-grid{grid-template-columns:1fr;padding:64px 0}.order-card{justify-self:start}}
+
+  /* ---------- trust bar ---------- */
+  .trust{border-bottom:1px solid var(--line);background:#fff}
+  .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .trust-item{display:flex;gap:14px;align-items:flex-start;padding:26px 24px;border-left:1px solid var(--line)}
+  .trust-item:first-child{border-left:0}
+  .trust-item .t-ic{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--brand-tint)}
+  .trust-item:nth-child(2) .t-ic{background:var(--cyan-tint)}
+  .trust-item:nth-child(3) .t-ic{background:var(--saffron-tint)}
+  .trust-item:nth-child(4) .t-ic{background:#E5F6EC}
+  .trust-item h3{font-size:15px;font-weight:600;font-family:var(--sans);color:var(--ink)}
+  .trust-item p{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+  @media(max-width:920px){.trust-grid{grid-template-columns:1fr 1fr}.trust-item:nth-child(3){border-left:0}.trust-item:nth-child(n+3){border-top:1px solid var(--line)}}
+  @media(max-width:520px){.trust-grid{grid-template-columns:1fr}.trust-item{border-left:0}.trust-item+.trust-item{border-top:1px solid var(--line)}}
+
+  /* ---------- generic sections ---------- */
+  section{padding:92px 0}
+  .alt{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:680px;margin-bottom:54px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-tag{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:13px}
+  h2{font-size:clamp(28px,3.4vw,38px);font-weight:700;line-height:1.14;letter-spacing:-.01em;text-wrap:balance}
+  .sec-head p{margin-top:15px;font-size:17px;color:var(--body-c)}
+  .reveal{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+  .reveal.js-anim{opacity:0;transform:translateY(20px)}
+  .reveal.js-anim.in{opacity:1;transform:none}
+
+  /* ---------- services ---------- */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 28px 26px;box-shadow:var(--shadow-sm);transition:box-shadow .22s,transform .22s,border-color .22s}
+  .svc:hover{box-shadow:var(--shadow-md);transform:translateY(-4px);border-color:#CBD7EC}
+  .svc .icon{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;margin-bottom:20px;background:var(--brand-tint)}
+  .svc:nth-child(2) .icon{background:var(--saffron-tint)}
+  .svc:nth-child(3) .icon{background:var(--cyan-tint)}
+  .svc h3{font-size:20px;font-weight:600;line-height:1.3}
+  .svc .lead{margin-top:10px;font-size:14.8px;color:var(--body-c)}
+  .svc ul{margin:16px 0 0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  .svc li{font-size:14.6px;color:var(--ink);display:flex;gap:10px;align-items:flex-start}
+  .svc li svg{flex:none;margin-top:4px}
+  .svc .plat{margin-top:auto;padding-top:20px;font-size:13px;color:var(--muted);line-height:1.6}
+  .svc .plat b{color:var(--body-c);font-weight:600}
+  .svc .more{margin-top:14px;font-size:14.5px;font-weight:600;color:var(--brand);text-decoration:none}
+  .svc .more:hover{text-decoration:underline}
+  @media(max-width:920px){.services{grid-template-columns:1fr}}
+
+  /* ---------- languages ---------- */
+  .langs{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .lang{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 20px;text-align:center;box-shadow:var(--shadow-sm);transition:box-shadow .22s,transform .22s}
+  .lang:hover{box-shadow:var(--shadow-md);transform:translateY(-4px)}
+  .lang .lg{width:56px;height:56px;margin:0 auto 14px;border-radius:15px;display:grid;place-items:center;font-size:23px;font-weight:600;color:var(--brand);background:var(--brand-tint)}
+  .lang:nth-child(2) .lg{color:var(--cyan);background:var(--cyan-tint)}
+  .lang:nth-child(3) .lg{color:#B45309;background:var(--saffron-tint)}
+  .lang:nth-child(4) .lg{color:var(--cyan);background:var(--cyan-tint)}
+  .lang:nth-child(5) .lg{color:#B45309;background:var(--saffron-tint)}
+  .lang h3{font-size:17px;font-weight:600}
+  .lang .pill{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:600;color:var(--brand);background:var(--brand-tint);border-radius:999px;padding:3px 10px}
+  .lang p{margin-top:10px;font-size:13.3px;color:var(--muted);line-height:1.55}
+  @media(max-width:980px){.langs{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:640px){.langs{grid-template-columns:1fr 1fr}}
+  .lang-note{margin:30px auto 0;max-width:760px;text-align:center;font-size:15.5px;color:var(--body-c);background:var(--saffron-tint);border:1px solid #F5D9A8;border-radius:14px;padding:16px 24px}
+  .lang-note b{color:var(--ink)}
+
+  /* ---------- how it works ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+  .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 28px;box-shadow:var(--shadow-sm)}
+  .step .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:18px;color:#fff;background:var(--brand);margin-bottom:18px}
+  .step:nth-child(2) .n{background:var(--cyan)}
+  .step:nth-child(3) .n{background:var(--saffron)}
+  .step h3{font-size:19px;font-weight:600}
+  .step p{margin-top:9px;font-size:14.8px;color:var(--body-c)}
+  .step .eta{margin-top:14px;font-size:13px;font-weight:600;color:var(--brand);background:var(--brand-tint);display:inline-block;border-radius:999px;padding:4px 12px}
+  @media(max-width:920px){.steps{grid-template-columns:1fr}}
+
+  /* ---------- why ---------- */
+  .why{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .why-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px;box-shadow:var(--shadow-sm)}
+  .why-card .w-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brand-tint);margin-bottom:16px}
+  .why-card:nth-child(2) .w-ic{background:var(--saffron-tint)}
+  .why-card:nth-child(3) .w-ic{background:var(--cyan-tint)}
+  .why-card:nth-child(4) .w-ic{background:#E5F6EC}
+  .why-card h3{font-size:16.5px;font-weight:600;font-family:var(--sans)}
+  .why-card p{margin-top:8px;font-size:14px;color:var(--muted);line-height:1.6}
+  @media(max-width:980px){.why{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.why{grid-template-columns:1fr}}
+
+  /* ---------- team ---------- */
+  .team{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .tm{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);transition:box-shadow .22s,transform .22s}
+  .tm:hover{box-shadow:var(--shadow-md);transform:translateY(-4px)}
+  .tm img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+  .tm .tm-b{padding:16px 18px 18px}
+  .tm h3{font-size:16.5px;font-weight:600;font-family:var(--sans)}
+  .tm .role{font-size:13px;color:var(--brand);font-weight:600;margin-top:2px}
+  .tm .langs-l{font-size:12.5px;color:var(--muted);margin-top:6px}
+  @media(max-width:980px){.team{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.team{grid-template-columns:1fr}}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:780px;margin:0 auto}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;box-shadow:var(--shadow-sm);overflow:hidden}
+  .faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 24px;font-weight:600;font-size:16px;color:var(--ink)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .chev{flex:none;transition:transform .25s;color:var(--muted)}
+  .faq details[open] summary .chev{transform:rotate(180deg)}
+  .faq .a{padding:0 24px 20px;font-size:15px;color:var(--body-c);max-width:65ch}
+
+  /* ---------- CTA band + form ---------- */
+  .cta-band{background:linear-gradient(120deg,#16225C 0%,#20369E 55%,#0E5F86 100%);color:#fff;padding:0;border:0}
+  .cta-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:start;padding:92px 0}
+  .cta-copy h2{color:#fff;font-size:clamp(28px,3.4vw,40px)}
+  .cta-copy .sec-tag{color:#8FD8EA}
+  .cta-copy p{margin-top:16px;font-size:16.5px;color:#C6D1F0;max-width:46ch}
+  .cta-points{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+  .cta-points div{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#DEE6FA}
+  .cta-points svg{flex:none;margin-top:3px}
+  .quick{margin-top:34px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(255,255,255,.06);padding:18px 22px}
+  .quick .q-lbl{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8FA0CC;margin-bottom:5px}
+  .quick a{font-family:var(--display);font-size:18px;font-weight:600;color:#fff;text-decoration:none}
+  .quick a:hover{text-decoration:underline}
+  form{background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);padding:38px 36px;display:flex;flex-direction:column;gap:22px}
+  .f-title{font-family:var(--display);font-weight:700;font-size:22px;color:var(--ink)}
+  .f-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  label.f-lbl,.f-lbl{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:9px}
+  input[type=text],input[type=email],textarea{width:100%;background:#F8FAFD;border:1.5px solid var(--line);border-radius:11px;padding:13px 15px;color:var(--ink);font-family:var(--sans);font-size:15.5px;transition:border-color .18s,box-shadow .18s}
+  input:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(43,73,198,.12);background:#fff}
+  textarea{min-height:110px;resize:vertical}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-block;padding:8px 16px;border-radius:999px;cursor:pointer;border:1.5px solid var(--line);background:#fff;font-size:14px;color:var(--body-c);font-weight:500;transition:all .16s;user-select:none}
+  .chip:hover span{border-color:#B9C8E4;color:var(--ink)}
+  .chip input:checked+span{color:#fff;background:var(--brand);border-color:var(--brand);font-weight:600}
+  .chip.warm input:checked+span{background:var(--saffron);border-color:var(--saffron)}
+  .chip input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
+  .form-note{font-size:13px;color:var(--muted)}
+  .sent{display:none;border:1.5px solid #A7E3C6;background:#E5F6EC;border-radius:11px;padding:14px 18px;font-size:14.5px;color:#0B5E33}
+  .sent a{color:#0B5E33}
+  .sent.show{display:block}
+  @media(max-width:920px){.cta-grid{grid-template-columns:1fr;gap:44px;padding:70px 0}.f-row{grid-template-columns:1fr}}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--navy);color:#93A0C4;font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding:58px 0 44px}
+  .foot-brand img{height:40px}
+  .foot-brand p{margin-top:14px;font-size:13.5px;line-height:1.65;max-width:30ch}
+  .foot h4{color:#fff;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;font-family:var(--sans)}
+  .foot ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .foot a{color:#93A0C4;text-decoration:none;transition:color .16s}
+  .foot a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px}
+  @media(max-width:920px){.foot-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <img src="assets/logo.png" alt="IFIN logo">
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#languages">Languages</a>
+      <a href="#how">How It Works</a>
+      <a href="#team">Team</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#contact">Get a Quote</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span>India &amp; South Asia Localization Studio</div>
+        <h1>Unlock the <span class="amber">1.4B</span> Indian market with <span class="hl">native precision</span>.</h1>
+        <p class="hero-sub">IFIN localizes <b>short dramas</b> and <b>games</b> for India — native translation, dubbing, UI adaptation and 24/7 player support in Hindi, English[IN], Telugu, Marathi and Gujarati.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contact">Get a Quote Now
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-outline" href="#services">Explore Services</a>
+        </div>
+        <div class="hero-proof">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E7C43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>100% native linguists</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E7C43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>40% faster AI-augmented workflow</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E7C43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>24/7 player support</span>
+        </div>
+      </div>
+
+      <div class="order-card" aria-hidden="true">
+        <div class="oc-head">
+          <div class="oc-title">Localization coverage</div>
+          <div class="oc-badge">Active</div>
+        </div>
+        <div class="oc-row"><div class="lang"><span class="oc-glyph s-dev">हिं</span>Hindi</div><div class="oc-meta">600M+ speakers</div></div>
+        <div class="oc-row"><div class="lang"><span class="oc-glyph">EN</span>English[IN]</div><div class="oc-meta">Urban &amp; core gamers</div></div>
+        <div class="oc-row"><div class="lang"><span class="oc-glyph s-tel">తె</span>Telugu</div><div class="oc-meta">Tollywood heartland</div></div>
+        <div class="oc-row"><div class="lang"><span class="oc-glyph s-dev">म</span>Marathi</div><div class="oc-meta">Mumbai economic belt</div></div>
+        <div class="oc-row"><div class="lang"><span class="oc-glyph s-guj">ગુ</span>Gujarati</div><div class="oc-meta">High-spend audiences</div></div>
+        <div class="oc-foot"><span>Turnaround</span><b>From 24 hours</b></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= TRUST BAR ================= -->
+  <div class="trust">
+    <div class="wrap trust-grid">
+      <div class="trust-item">
+        <div class="t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B49C6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><h3>Udyam-Registered MSME</h3><p>A registered Indian enterprise under the Government of India's Udyam program.</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0BA6C9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <div><h3>NDA &amp; Asset Security</h3><p>Strict NDAs, data masking and encrypted handling of unreleased scripts and builds.</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+        <div><h3>Agile Turnaround</h3><p>AI-augmented, human-led pipeline delivers about 40% faster than traditional agencies.</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E7C43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div><h3>24/7 Coverage</h3><p>Round-the-clock player support and community operations across time zones.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <div class="sec-tag">Our Services</div>
+        <h2>Three services, built for how India watches and plays</h2>
+        <p>End-to-end localization for entertainment companies entering the Indian market — from script to screen to player support.</p>
+      </div>
+      <div class="services">
+
+        <div class="svc reveal">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B49C6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M2 11h20M6.5 7l3-4M12.5 7l3-4"/></svg></div>
+          <h3>Short-Drama Localization</h3>
+          <p class="lead">Dramatic pacing preserved, slang that actually lands, and lines rebuilt to keep full dramatic tension in the target language.</p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B49C6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Native script translation &amp; cultural adaptation</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B49C6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Multi-role voice-over &amp; dubbing</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B49C6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Bilingual subtitle production &amp; burn-in</li>
+          </ul>
+          <div class="plat"><b>Platforms:</b> DramaBox, ShortMax, ReelShort, YouTube Shorts, TikTok &amp; more</div>
+          <a class="more" href="#contact">Get a quote →</a>
+        </div>
+
+        <div class="svc reveal">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 10h.01M18 12h.01M17.3 5H6.7a4.7 4.7 0 0 0-4.6 3.9L1 15.4A2.8 2.8 0 0 0 3.8 19c.8 0 1.6-.4 2.1-1l1.9-2.3h8.4l1.9 2.3c.5.6 1.3 1 2.1 1a2.8 2.8 0 0 0 2.8-3.6l-1.1-6.5A4.7 4.7 0 0 0 17.3 5z"/></svg></div>
+          <h3>Game UI &amp; Text Localization + LQA</h3>
+          <p class="lead">Indian-language string widths that break layouts, glossary consistency, and in-game linguistic QA — solved before your players ever see a bug.</p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>UI overflow-safe translation &amp; typography</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Glossary &amp; terminology management</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>In-game LQA on real devices</li>
+          </ul>
+          <div class="plat"><b>Genres:</b> SLG, RPG, card &amp; board (Teen Patti / Rummy), casual and real-money games</div>
+          <a class="more" href="#contact">Get a quote →</a>
+        </div>
+
+        <div class="svc reveal">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0BA6C9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13a9 9 0 0 1 18 0"/><rect x="2" y="13" width="5" height="7" rx="2"/><rect x="17" y="13" width="5" height="7" rx="2"/><path d="M21 18v1a3 3 0 0 1-3 3h-4"/></svg></div>
+          <h3>24/7 Player Support &amp; Community Ops</h3>
+          <p class="lead">Native-speaker support your players trust, smart ticket routing, and store-review recovery that protects your app rating.</p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0BA6C9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Native human support + AI knowledge-base routing</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0BA6C9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>App Store / Google Play review response &amp; recovery</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0BA6C9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Discord / WhatsApp community management</li>
+          </ul>
+          <div class="plat"><b>Model:</b> human experts in every language, AI-assisted for speed and coverage</div>
+          <a class="more" href="#contact">Get a quote →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LANGUAGES ================= -->
+  <section id="languages" class="alt">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <div class="sec-tag">Language Coverage</div>
+        <h2>Five languages. A market of a billion-plus viewers and players.</h2>
+        <p>We go deep, not wide — every language is staffed by in-house native speakers who live inside the content they localize.</p>
+      </div>
+      <div class="langs">
+        <div class="lang reveal"><div class="lg s-dev">हिं</div><h3>Hindi</h3><span class="pill">600M+ speakers</span><p>The core language of Indian entertainment — the widest possible reach.</p></div>
+        <div class="lang reveal"><div class="lg">EN</div><h3>English[IN]</h3><span class="pill">Urban &amp; core gamers</span><p>Urban professionals and hardcore gaming communities across metros.</p></div>
+        <div class="lang reveal"><div class="lg s-tel">తె</div><h3>Telugu</h3><span class="pill">Tollywood heartland</span><p>Home of Tollywood and a strong film, video and mid-core gaming market.</p></div>
+        <div class="lang reveal"><div class="lg s-dev">म</div><h3>Marathi</h3><span class="pill">Mumbai belt</span><p>Maharashtra and the Mumbai economic circle — high-value audiences.</p></div>
+        <div class="lang reveal"><div class="lg s-guj">ગુ</div><h3>Gujarati</h3><span class="pill">High-spend</span><p>High-earning business communities and casual entertainment spending.</p></div>
+      </div>
+      <div class="lang-note reveal"><b>Every translator is a veteran short-drama viewer and an avid gamer.</b> No stiff, machine-flavored lines — your content lands the way natives actually talk, meme and play.</div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <div class="sec-tag">How It Works</div>
+        <h2>From brief to launch in three steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="n">1</div>
+          <h3>Share your project</h3>
+          <p>Send us your scripts, builds or support requirements through the quote form. We review scope, flag cultural risks early, and confirm a fixed quote and timeline.</p>
+          <span class="eta">Quote within 1 business day</span>
+        </div>
+        <div class="step reveal">
+          <div class="n">2</div>
+          <h3>Native teams localize &amp; review</h3>
+          <p>Native linguists translate and adapt; a second reviewer checks tone, terminology and cultural fit. Games get in-context LQA on real devices before sign-off.</p>
+          <span class="eta">AI-augmented, human-led</span>
+        </div>
+        <div class="step reveal">
+          <div class="n">3</div>
+          <h3>Launch — and stay supported</h3>
+          <p>Receive delivery in your preferred format, ready to publish. Optional 24/7 player support and community ops keep your Indian audience engaged after launch.</p>
+          <span class="eta">Revisions included</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY IFIN ================= -->
+  <section id="why" class="alt">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <div class="sec-tag">Why IFIN</div>
+        <h2>Built in India, built for global publishers</h2>
+      </div>
+      <div class="why">
+        <div class="why-card reveal">
+          <div class="w-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B49C6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+          <h3>Deep Cultural Nuance</h3>
+          <p>We live in South Asia's pop culture and know its religious and compliance red lines — your content connects without stepping on cultural traps.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="w-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+          <h3>Agile Turnaround</h3>
+          <p>Pipelines shaped for the release tempo of short dramas and live-ops games — episode drops, patches and events never wait on translation.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="w-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0BA6C9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <h3>Enterprise-Grade NDA</h3>
+          <p>Strict NDAs, data masking and encrypted asset handling on every project — your unreleased scripts and builds stay yours.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="w-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E7C43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 10h.01M18 12h.01M17.3 5H6.7a4.7 4.7 0 0 0-4.6 3.9L1 15.4A2.8 2.8 0 0 0 3.8 19c.8 0 1.6-.4 2.1-1l1.9-2.3h8.4l1.9 2.3c.5.6 1.3 1 2.1 1a2.8 2.8 0 0 0 2.8-3.6l-1.1-6.5A4.7 4.7 0 0 0 17.3 5z"/></svg></div>
+          <h3>Gamer-Native Linguists</h3>
+          <p>Our translators are players and binge-watchers themselves — they know the genres, the memes and the vocabulary your audience expects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEAM ================= -->
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <div class="sec-tag">Our Team</div>
+        <h2>The people behind your localization</h2>
+        <p>A full-time, in-house team — not a freelancer marketplace. Every language lead is a native speaker based in their language's home region.</p>
+      </div>
+      <div class="team">
+        <div class="tm reveal"><img src="assets/team-chen.jpg" alt="Chen, Founder and Project Director"><div class="tm-b"><h3>Chen</h3><div class="role">Founder &amp; Project Director</div><div class="langs-l">Client delivery · EN / ZH</div></div></div>
+        <div class="tm reveal"><img src="assets/team-aman.png" alt="Aman Tripathi, Hindi Language Lead"><div class="tm-b"><h3>Aman Tripathi</h3><div class="role">Hindi Language Lead</div><div class="langs-l">Hindi · English</div></div></div>
+        <div class="tm reveal"><img src="assets/team-taha.png" alt="Taha Khan, Marathi Language Lead"><div class="tm-b"><h3>Taha Khan</h3><div class="role">Marathi Language Lead</div><div class="langs-l">Marathi · English · Mumbai</div></div></div>
+        <div class="tm reveal"><img src="assets/team-bhanu.png" alt="Bhanu Prakash, Telugu Language Lead"><div class="tm-b"><h3>Bhanu Prakash</h3><div class="role">Telugu Language Lead</div><div class="langs-l">Telugu · English · Visakhapatnam</div></div></div>
+        <div class="tm reveal"><img src="assets/team-pruthvi.png" alt="Pruthvi Golakiya, Gujarati Language Lead"><div class="tm-b"><h3>Pruthvi Golakiya</h3><div class="role">Gujarati Language Lead</div><div class="langs-l">Gujarati · Hindi · English</div></div></div>
+        <div class="tm reveal"><img src="assets/team-dina.jpg" alt="Dina, Senior Localization Specialist"><div class="tm-b"><h3>Dina</h3><div class="role">Senior Localization Specialist</div><div class="langs-l">Localization &amp; QA</div></div></div>
+        <div class="tm reveal"><img src="assets/team-ravi.jpg" alt="Ravindra Dora, Player Support Lead"><div class="tm-b"><h3>Ravindra Dora</h3><div class="role">Player Support Lead</div><div class="langs-l">Support ops · Tooling</div></div></div>
+        <div class="tm reveal"><img src="assets/team-raffe.png" alt="Raffe, Community Operations"><div class="tm-b"><h3>Raffe</h3><div class="role">Community Operations</div><div class="langs-l">Discord · WhatsApp</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!--
+  =============== TESTIMONIALS (TEMPLATE — currently hidden) ===============
+  Uncomment this section once you have real client quotes. Replace name, company
+  and quote text with the actual review. Do not publish placeholder reviews.
+
+  <section id="reviews" class="alt">
+    <div class="wrap">
+      <div class="sec-head center">
+        <div class="sec-tag">Client Feedback</div>
+        <h2>What our partners say</h2>
+      </div>
+      <div class="why">
+        <div class="why-card"><p>"[Real client quote here]"</p><h3 style="margin-top:14px">[Name]</h3><p>[Role, Company]</p></div>
+      </div>
+    </div>
+  </section>
+  ============================================================================
+  -->
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <div class="sec-tag">FAQ</div>
+        <h2>Common questions</h2>
+      </div>
+      <div class="faq reveal">
+        <details open>
+          <summary>How fast can you deliver?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="a">Standard turnaround starts at 24 hours for smaller batches. For ongoing short-drama series or live-ops games we set up a dedicated pipeline matched to your release schedule, so episodes and patches never wait on translation.</div>
+        </details>
+        <details>
+          <summary>How do you price projects?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="a">Text localization is priced per word, dubbing per minute of runtime, and player support per seat or per ticket volume. Share your word count or video duration in the quote form and we'll return a fixed quote within one business day.</div>
+        </details>
+        <details>
+          <summary>Do you use machine translation?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="a">Every line is written or fully reviewed by a native human linguist. We use AI to speed up preparation, terminology checks and consistency — which is how we deliver about 40% faster — but nothing ships without native human sign-off.</div>
+        </details>
+        <details>
+          <summary>Can you handle UI text that breaks game layouts?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="a">Yes — this is one of our specialties. Indian scripts render wider and taller than Latin text, so we translate against your character limits, test on real devices during LQA, and flag any string that risks overflowing before release.</div>
+        </details>
+        <details>
+          <summary>How do you protect unreleased content?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="a">All projects run under strict NDAs. Scripts and builds are handled with data masking and encrypted storage, access is limited to the assigned team, and we can work inside your own systems if you prefer.</div>
+        </details>
+        <details>
+          <summary>Which languages and platforms do you cover?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="a">Hindi, English[IN], Telugu, Marathi and Gujarati, with native in-house teams for each. We work with short-drama platforms (DramaBox, ShortMax, ReelShort, YouTube Shorts, TikTok) and games across SLG, RPG, card, casual and real-money genres.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA + FORM ================= -->
+  <section id="contact" class="cta-band">
+    <div class="wrap cta-grid">
+      <div class="cta-copy">
+        <div class="sec-tag">Get a Quote</div>
+        <h2>Tell us about your project</h2>
+        <p>Share a few details and we'll come back with a tailored quote and timeline — usually within one business day.</p>
+        <div class="cta-points">
+          <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7EE3C3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Fixed quote, no hidden costs</div>
+          <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7EE3C3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>NDA available before you share any assets</div>
+          <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7EE3C3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Free sample translation for larger projects</div>
+        </div>
+        <div class="quick">
+          <div class="q-lbl">Quick contact</div>
+          <a href="mailto:hello@i-fin.info">hello@i-fin.info</a>
+        </div>
+      </div>
+
+      <form id="quoteForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" novalidate>
+        <div class="f-title">Request a quote</div>
+        <div class="f-row">
+          <div>
+            <label class="f-lbl" for="fName">Full Name</label>
+            <input type="text" id="fName" name="name" required autocomplete="name" placeholder="Your name">
+          </div>
+          <div>
+            <label class="f-lbl" for="fEmail">Business Email</label>
+            <input type="email" id="fEmail" name="email" required autocomplete="email" placeholder="you@company.com">
+          </div>
+        </div>
+        <div>
+          <span class="f-lbl">Service Needed</span>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="service" value="Short Drama Localization"><span>Short Drama</span></label>
+            <label class="chip"><input type="checkbox" name="service" value="Game L10n & LQA"><span>Game L10n</span></label>
+            <label class="chip"><input type="checkbox" name="service" value="Player Support"><span>Player Support</span></label>
+            <label class="chip warm"><input type="checkbox" name="service" value="All services"><span>All of the above</span></label>
+          </div>
+        </div>
+        <div>
+          <span class="f-lbl">Target Languages</span>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="lang" value="Hindi"><span>Hindi</span></label>
+            <label class="chip"><input type="checkbox" name="lang" value="English[IN]"><span>English[IN]</span></label>
+            <label class="chip"><input type="checkbox" name="lang" value="Telugu"><span>Telugu</span></label>
+            <label class="chip"><input type="checkbox" name="lang" value="Marathi"><span>Marathi</span></label>
+            <label class="chip"><input type="checkbox" name="lang" value="Gujarati"><span>Gujarati</span></label>
+          </div>
+        </div>
+        <div>
+          <label class="f-lbl" for="fDetails">Project Details — word count / video duration / timeline</label>
+          <textarea id="fDetails" name="details" placeholder="e.g. 60-episode short drama, ~90 min total, need Hindi + Telugu dubbing by end of next month"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Request a Quote
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+        </button>
+        <div class="sent" id="sentMsg"></div>
+        <div class="form-note">Your request is sent directly to our team. We'll respond within 1 business day.</div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap foot">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <img src="assets/logo.png" alt="IFIN logo">
+        </a>
+        <p>India &amp; South Asia localization for short dramas, games and player support.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Short-Drama Localization</a></li>
+          <li><a href="#services">Game UI &amp; LQA</a></li>
+          <li><a href="#services">24/7 Player Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Languages</h4>
+        <ul>
+          <li><a href="#languages">Hindi</a></li>
+          <li><a href="#languages">English[IN]</a></li>
+          <li><a href="#languages">Telugu</a></li>
+          <li><a href="#languages">Marathi</a></li>
+          <li><a href="#languages">Gujarati</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#why">Why IFIN</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="mailto:hello@i-fin.info">hello@i-fin.info</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 IFIN. All rights reserved.</div>
+      <div>hello@i-fin.info</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){
+      return;
+    }
+    els.forEach(function(e){ e.classList.add('js-anim'); });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); en.target.classList.remove('js-anim'); io.unobserve(en.target);} });
+    },{threshold:.1});
+    els.forEach(function(e){io.observe(e)});
+  })();
+
+  document.getElementById('quoteForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var f = ev.target;
+    var name = f.name.value.trim(), email = f.email.value.trim();
+    if(!name){ f.name.focus(); return; }
+    if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ f.email.focus(); return; }
+    var services = Array.from(f.querySelectorAll('input[name=service]:checked')).map(function(c){return c.value}).join(', ');
+    var languages = Array.from(f.querySelectorAll('input[name=lang]:checked')).map(function(c){return c.value}).join(', ');
+    var details = f.details.value.trim();
+    var formData = new FormData();
+    formData.append('name', name);
+    formData.append('email', email);
+    formData.append('services', services || '—');
+    formData.append('languages', languages || '—');
+    formData.append('details', details || '—');
+    formData.append('_subject', 'Quote request — ' + name);
+    var btn = f.querySelector('button[type=submit]');
+    var originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = 'Sending…';
+    fetch(f.action, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+      var sentMsg = document.getElementById('sentMsg');
+      if(data.ok || data.success){
+        sentMsg.innerHTML = '<strong>Thank you, ' + name + '!</strong> Your quote request has been received. We\'ll get back to you at ' + email + ' within 1 business day. <a href="mailto:hello@i-fin.info">Or email us directly.</a>';
+        sentMsg.classList.add('show');
+        f.reset();
+      } else {
+        sentMsg.innerHTML = 'Something went wrong. Please try again or email us at <a href="mailto:hello@i-fin.info">hello@i-fin.info</a>.';
+        sentMsg.classList.add('show');
+      }
+    })
+    .catch(function(err){
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+      var sentMsg = document.getElementById('sentMsg');
+      sentMsg.innerHTML = 'Network error. Please try again or email us at <a href="mailto:hello@i-fin.info">hello@i-fin.info</a>.';
+      sentMsg.classList.add('show');
+    });
+  });
+</script>
+</body>
+</html>
