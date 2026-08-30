@@ -64,7 +64,30 @@
   .nav-cta{padding:10px 20px;border-radius:10px;background:var(--brand);color:#fff!important;font-weight:600;font-size:14.5px;box-shadow:var(--shadow-sm);transition:background .18s,transform .18s}
   .nav-cta:hover{background:var(--brand-dark);transform:translateY(-1px)}
   a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
-  @media(max-width:920px){.nav-links a:not(.nav-cta){display:none}.nav-links{gap:0}}
+
+  /* ---------- language toggle ---------- */
+  .lang-toggle{display:flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;margin-right:4px}
+  .lang-toggle button{border:0;background:transparent;font-family:var(--sans);font-size:13px;font-weight:600;padding:7px 14px;cursor:pointer;color:var(--muted);transition:all .16s}
+  .lang-toggle button.active{background:var(--brand);color:#fff}
+  .lang-toggle button:hover:not(.active){background:var(--bg-alt);color:var(--ink)}
+  /* ---------- mobile nav ---------- */
+  .nav-burger{display:none;border:1.5px solid var(--line);background:#fff;border-radius:10px;width:42px;height:42px;place-items:center;cursor:pointer;color:var(--ink);flex:none}
+  .nav-burger svg{display:block}
+  .nav-burger .ic-close{display:none}
+  @media(max-width:920px){
+    .nav-inner{gap:12px}
+    .nav-burger{display:grid}
+    .nav-links{gap:14px}
+    .nav-links a:not(.nav-cta){display:none}
+    .lang-toggle{display:none}
+    nav.menu-open .nav-burger{margin-left:auto}
+    nav.menu-open .nav-burger .ic-open{display:none}
+    nav.menu-open .nav-burger .ic-close{display:block}
+    nav.menu-open .nav-links{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow-md);padding:8px 20px 20px}
+    nav.menu-open .nav-links a:not(.nav-cta){display:block;padding:14px 6px;border-bottom:1px solid var(--line);font-size:16.5px}
+    nav.menu-open .nav-links .lang-toggle{display:inline-flex;align-self:flex-start;margin:16px 0 4px}
+    nav.menu-open .nav-links .nav-cta{margin-top:14px;text-align:center;padding:14px 20px;font-size:16px}
+  }
 
   /* ---------- hero ---------- */
   .hero{position:relative;background:linear-gradient(180deg,#F2F6FE 0%,#FFFFFF 90%);border-bottom:1px solid var(--line);overflow:hidden}
@@ -196,7 +219,6 @@
   .tm .role{font-size:13px;color:var(--brand);font-weight:600;margin-top:2px}
   .tm .langs-l{font-size:12.5px;color:var(--muted);margin-top:6px}
   @media(max-width:980px){.team{grid-template-columns:1fr 1fr}}
-  @media(max-width:520px){.team{grid-template-columns:1fr}}
 
   /* ---------- FAQ ---------- */
   .faq{max-width:780px;margin:0 auto}
@@ -252,6 +274,32 @@
   .foot a:hover{color:#fff}
   .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px}
   @media(max-width:920px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+  /* ---------- small-screen polish ---------- */
+  @media(max-width:640px){
+    .wrap{padding:0 20px}
+    .nav-inner{height:64px}
+    .brand img{height:38px}
+    section{padding:60px 0}
+    .sec-head{margin-bottom:38px}
+    .hero-grid{padding:48px 0 56px;gap:40px}
+    h1{font-size:clamp(31px,8.6vw,56px)}
+    .hero-sub{font-size:16.5px}
+    .hero-ctas .btn{width:100%}
+    .order-card{max-width:none;padding:22px 20px 18px}
+    .cta-grid{padding:56px 0;gap:36px}
+    form{padding:26px 20px;border-radius:16px;gap:18px}
+    .faq summary{padding:16px 18px;font-size:15px}
+    .faq .a{padding:0 18px 18px}
+    .foot-grid{grid-template-columns:1fr;gap:30px;padding:44px 0 36px}
+    .foot-bottom{justify-content:center;text-align:center}
+  }
+  @media(max-width:520px){
+    .team{gap:14px}
+    .tm .tm-b{padding:12px 14px 14px}
+    .tm h3{font-size:15px}
+    .tm .role{font-size:12px}
+  }
 </style>
 </head>
 <body>
@@ -261,14 +309,22 @@
     <a class="brand" href="#top">
       <img src="assets/logo.png" alt="IFIN logo">
     </a>
-    <div class="nav-links">
-      <a href="#services">Services</a>
-      <a href="#languages">Languages</a>
-      <a href="#how">How It Works</a>
-      <a href="#team">Team</a>
-      <a href="#faq">FAQ</a>
-      <a class="nav-cta" href="#contact">Get a Quote</a>
+    <div class="nav-links" id="navLinks">
+      <div class="lang-toggle">
+        <button type="button" id="langEN" class="active" onclick="switchLang('en')">EN</button>
+        <button type="button" id="langZH" onclick="switchLang('zh')">中文</button>
+      </div>
+      <a href="#services" data-en="Services" data-zh="服务">Services</a>
+      <a href="#languages" data-en="Languages" data-zh="语言">Languages</a>
+      <a href="#how" data-en="How It Works" data-zh="流程">How It Works</a>
+      <a href="#team" data-en="Team" data-zh="团队">Team</a>
+      <a href="#faq" data-en="FAQ" data-zh="常见问题">FAQ</a>
+      <a class="nav-cta" href="#contact" data-en="Get a Quote" data-zh="获取报价">Get a Quote</a>
     </div>
+    <button type="button" class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()">
+      <svg class="ic-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </div>
 </nav>
 
@@ -474,7 +530,7 @@
         <p>A full-time, in-house team — not a freelancer marketplace. Every language lead is a native speaker based in their language's home region.</p>
       </div>
       <div class="team">
-        <div class="tm reveal"><img src="assets/team-chen.jpg" alt="Chen, Founder and Project Director"><div class="tm-b"><h3>Chen</h3><div class="role">Founder &amp; Project Director</div><div class="langs-l">Client delivery · EN / ZH</div></div></div>
+        <div class="tm reveal"><img src="assets/team-chen.jpg" alt="Chen, Manager"><div class="tm-b"><h3>Chen</h3><div class="role">Manager</div><div class="langs-l">Client delivery · EN / ZH</div></div></div>
         <div class="tm reveal"><img src="assets/team-aman.png" alt="Aman Tripathi, Hindi Language Lead"><div class="tm-b"><h3>Aman Tripathi</h3><div class="role">Hindi Language Lead</div><div class="langs-l">Hindi · English</div></div></div>
         <div class="tm reveal"><img src="assets/team-taha.png" alt="Taha Khan, Marathi Language Lead"><div class="tm-b"><h3>Taha Khan</h3><div class="role">Marathi Language Lead</div><div class="langs-l">Marathi · English · Mumbai</div></div></div>
         <div class="tm reveal"><img src="assets/team-bhanu.png" alt="Bhanu Prakash, Telugu Language Lead"><div class="tm-b"><h3>Bhanu Prakash</h3><div class="role">Telugu Language Lead</div><div class="langs-l">Telugu · English · Visakhapatnam</div></div></div>
@@ -559,7 +615,7 @@
         </div>
       </div>
 
-      <form id="quoteForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" novalidate>
+      <form id="quoteForm" method="POST" data-fid="xrpgbdrz" novalidate>
         <div class="f-title">Request a quote</div>
         <div class="f-row">
           <div>
@@ -598,7 +654,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
         </button>
         <div class="sent" id="sentMsg"></div>
-        <div class="form-note">Your request is sent directly to our team. We'll respond within 1 business day.</div>
+        <div class="form-note">Your request goes straight to our team. Prefer email? Write to hello@i-fin.info.</div>
       </form>
     </div>
   </section>
@@ -650,6 +706,19 @@
 </footer>
 
 <script>
+  /* ---------- mobile menu ---------- */
+  function toggleMenu(force){
+    var nav = document.querySelector('nav');
+    var burger = document.getElementById('navBurger');
+    var open = typeof force === 'boolean' ? force : !nav.classList.contains('menu-open');
+    nav.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    a.addEventListener('click', function(){ toggleMenu(false); });
+  });
+
   (function(){
     var els = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -671,44 +740,185 @@
     var services = Array.from(f.querySelectorAll('input[name=service]:checked')).map(function(c){return c.value}).join(', ');
     var languages = Array.from(f.querySelectorAll('input[name=lang]:checked')).map(function(c){return c.value}).join(', ');
     var details = f.details.value.trim();
-    var formData = new FormData();
-    formData.append('name', name);
-    formData.append('email', email);
-    formData.append('services', services || '—');
-    formData.append('languages', languages || '—');
-    formData.append('details', details || '—');
-    formData.append('_subject', 'Quote request — ' + name);
     var btn = f.querySelector('button[type=submit]');
     var originalText = btn.innerHTML;
+    var sentMsg = document.getElementById('sentMsg');
     btn.disabled = true;
     btn.innerHTML = 'Sending…';
-    fetch(f.action, {
+
+    var data = {
+      name: name,
+      email: email,
+      service: services || '—',
+      languages: languages || '—',
+      details: details || '—',
+      _subject: 'Quote request — ' + name
+    };
+
+    fetch('https://formspree.io/f/' + (f.dataset.fid || 'xrpgbdrz'), {
       method: 'POST',
-      body: formData,
-      headers: { 'Accept': 'application/json' }
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
     })
     .then(function(r){ return r.json(); })
-    .then(function(data){
-      btn.disabled = false;
+    .then(function(res){
+      if(res.ok === false) throw new Error(res.error || 'Formspree error');
+      sentMsg.innerHTML = '<strong>Thank you, ' + name + '!</strong> Your request has been sent. We\'ll get back to you within one business day at ' + email + '.';
+      sentMsg.classList.add('show');
+      f.reset();
       btn.innerHTML = originalText;
-      var sentMsg = document.getElementById('sentMsg');
-      if(data.ok || data.success){
-        sentMsg.innerHTML = '<strong>Thank you, ' + name + '!</strong> Your quote request has been received. We\'ll get back to you at ' + email + ' within 1 business day. <a href="mailto:hello@i-fin.info">Or email us directly.</a>';
-        sentMsg.classList.add('show');
-        f.reset();
-      } else {
-        sentMsg.innerHTML = 'Something went wrong. Please try again or email us at <a href="mailto:hello@i-fin.info">hello@i-fin.info</a>.';
-        sentMsg.classList.add('show');
-      }
+      btn.disabled = false;
     })
     .catch(function(err){
-      btn.disabled = false;
-      btn.innerHTML = originalText;
-      var sentMsg = document.getElementById('sentMsg');
-      sentMsg.innerHTML = 'Network error. Please try again or email us at <a href="mailto:hello@i-fin.info">hello@i-fin.info</a>.';
+      /* Fallback to mailto if Formspree fails */
+      var subject = 'Quote request — ' + name;
+      var body = 'Hi IFIN team,%0D%0A%0D%0A'
+        + 'Name: ' + encodeURIComponent(name) + '%0D%0A'
+        + 'Business email: ' + encodeURIComponent(email) + '%0D%0A'
+        + 'Service needed: ' + encodeURIComponent(services || '—') + '%0D%0A'
+        + 'Target languages: ' + encodeURIComponent(languages || '—') + '%0D%0A%0D%0A'
+        + 'Project details:%0D%0A' + encodeURIComponent(details || '—') + '%0D%0A';
+      var mailtoLink = 'mailto:hello@i-fin.info?subject=' + encodeURIComponent(subject) + '&body=' + body;
+      sentMsg.innerHTML = '<strong>Almost there, ' + name + '!</strong> Your email app should now open with your request pre-filled to hello@i-fin.info — just hit send!';
       sentMsg.classList.add('show');
+      window.location.href = mailtoLink;
+      btn.innerHTML = originalText;
+      btn.disabled = false;
     });
   });
+
+  /* ---------- Bilingual EN/ZH ---------- */
+  var ZH = {
+    /* Nav */
+    'Services':'服务','Languages':'语言','How It Works':'流程','Team':'团队','FAQ':'常见问题','Get a Quote':'获取报价',
+    /* Hero */
+    'India & South Asia Localization Studio':'印度及南亚本地化工作室',
+    'Unlock the 1.4B Indian market with native precision.':'以母语级精度，打开14亿印度市场。',
+    'IFIN localizes short dramas and games for India — native translation, dubbing, UI adaptation and 24/7 player support in Hindi, English[IN], Telugu, Marathi and Gujarati.':'IFIN为印度市场本地化短剧和游戏 — 提供印地语、English[IN]、泰卢固语、马拉地语和古吉拉特语的母语翻译、配音、UI适配和24/7玩家支持。',
+    'Get a Quote Now':'立即获取报价','Explore Services':'了解服务',
+    '100% native linguists':'100% 母语 linguist','40% faster AI-augmented workflow':'AI辅助流程快40%','24/7 player support':'24/7 玩家支持',
+    'Localization coverage':'本地化覆盖','Active':'进行中',
+    'Hindi':'印地语','English[IN]':'英语[印度]','Telugu':'泰卢固语','Marathi':'马拉地语','Gujarati':'古吉拉特语',
+    '600M+ speakers':'6亿+ 使用者','Urban & core gamers':'城市核心玩家','Tollywood heartland':'托莱坞腹地','Mumbai economic belt':'孟买经济带','High-spend audiences':'高消费群体',
+    'Turnaround':'交付周期','From 24 hours':'最快24小时',
+    /* Trust bar */
+    'Udyam-Registered MSME':'Udyam注册中小微企业','A registered Indian enterprise under the Government of India\'s Udyam program.':'印度政府Udyam计划下的注册企业。',
+    'NDA & Asset Security':'保密协议与资产安全','Strict NDAs, data masking and encrypted handling of unreleased scripts and builds.':'严格的保密协议、数据脱敏和未发布剧本及版本的加密处理。',
+    'Agile Turnaround':'敏捷交付','AI-augmented, human-led pipeline delivers about 40% faster than traditional agencies.':'AI辅助、人工主导的流程比传统翻译公司快约40%。',
+    '24/7 Coverage':'24/7 全天候','Round-the-clock player support and community operations across time zones.':'跨时区全天候玩家支持和社区运营。',
+    /* Services */
+    'Our Services':'我们的服务','Three services, built for how India watches and plays':'三大服务，专为印度用户的观看与游戏习惯打造',
+    'End-to-end localization for entertainment companies entering the Indian market — from script to screen to player support.':'为进入印度市场的娱乐公司提供端到端本地化 — 从剧本到屏幕到玩家支持。',
+    'Short-Drama Localization':'短剧本地化','Dramatic pacing preserved, slang that actually lands, and lines rebuilt to keep full dramatic tension in the target language.':'保留戏剧节奏，用真正接地气的俚语，在目标语言中重建台词以保持完整戏剧张力。',
+    'Native script translation & cultural adaptation':'母语剧本翻译与文化适配','Multi-role voice-over & dubbing':'多角色配音与配音录制','Bilingual subtitle production & burn-in':'双语字幕制作与烧录',
+    'Platforms:':'平台：','DramaBox, ShortMax, ReelShort, YouTube Shorts, TikTok & more':'DramaBox、ShortMax、ReelShort、YouTube Shorts、TikTok等',
+    'Get a quote →':'获取报价 →',
+    'Game UI & Text Localization + LQA':'游戏UI与文本本地化 + LQA',
+    'Indian-language string widths that break layouts, glossary consistency, and in-game linguistic QA — solved before your players ever see a bug.':'印度语言字符串宽度会破坏布局、术语一致性以及游戏内语言QA — 在玩家发现问题之前解决。',
+    'UI overflow-safe translation & typography':'UI防溢出翻译与排版','Glossary & terminology management':'术语表与词汇管理','In-game LQA on real devices':'真机游戏内LQA',
+    'Genres:':'类型：','SLG, RPG, card & board (Teen Patti / Rummy), casual and real-money games':'SLG、RPG、卡牌桌游（Teen Patti / Rummy）、休闲和真钱游戏',
+    '24/7 Player Support & Community Ops':'24/7玩家支持与社区运营',
+    'Native-speaker support your players trust, smart ticket routing, and store-review recovery that protects your app rating.':'玩家信赖的母语支持、智能工单路由，以及保护应用评分的商店评论恢复。',
+    'Native human support + AI knowledge-base routing':'母语人工支持 + AI知识库路由','App Store / Google Play review response & recovery':'App Store / Google Play评论回复与恢复','Discord / WhatsApp community management':'Discord / WhatsApp社区管理',
+    'Model:':'模式：','human experts in every language, AI-assisted for speed and coverage':'每种语言都有人工专家，AI辅助提升速度和覆盖',
+    /* Languages section */
+    'Language Coverage':'语言覆盖','Five languages. A market of a billion-plus viewers and players.':'五种语言，十亿+观众和玩家的市场。',
+    'We go deep, not wide — every language is staffed by in-house native speakers who live inside the content they localize.':'我们深耕而非广撒 — 每种语言都由内部母语团队负责，他们沉浸在所本地化的内容中。',
+    'The core language of Indian entertainment — the widest possible reach.':'印度娱乐的核心语言 — 覆盖面最广。',
+    'Urban professionals and hardcore gaming communities across metros.':'各都市圈的城市职场人和核心游戏社区。',
+    'Home of Tollywood and a strong film, video and mid-core gaming market.':'托莱坞所在地，强大的影视和中度游戏市场。',
+    'Maharashtra and the Mumbai economic circle — high-value audiences.':'马哈拉施特拉邦和孟买经济圈 — 高价值受众。',
+    'High-earning business communities and casual entertainment spending.':'高收入商业社区和休闲娱乐消费。',
+    'Every translator is a veteran short-drama viewer and an avid gamer. No stiff, machine-flavored lines — your content lands the way natives actually talk, meme and play.':'每位译者都是资深短剧观众和游戏玩家。拒绝生硬的机翻腔 — 您的内容会以母语者真实的说话、玩梗和游戏方式呈现。',
+    /* How it works */
+    'How It Works':'流程','From brief to launch in three steps':'从需求到上线，只需三步',
+    'Share your project':'分享您的项目','Send us your scripts, builds or support requirements through the quote form. We review scope, flag cultural risks early, and confirm a fixed quote and timeline.':'通过报价表发送您的剧本、版本或支持需求。我们评估范围、提前标记文化风险，并确认固定报价和时间线。',
+    'Quote within 1 business day':'1个工作日内报价',
+    'Native teams localize & review':'母语团队本地化与审核','Native linguists translate and adapt; a second reviewer checks tone, terminology and cultural fit. Games get in-context LQA on real devices before sign-off.':'母语linguist翻译和适配；第二位审核者检查语气、术语和文化适配。游戏在签发前在真机上进行上下文LQA。',
+    'AI-augmented, human-led':'AI辅助，人工主导',
+    'Launch — and stay supported':'上线 — 并持续获得支持','Receive delivery in your preferred format, ready to publish. Optional 24/7 player support and community ops keep your Indian audience engaged after launch.':'以您偏好的格式接收交付，随时可发布。可选的24/7玩家支持和社区运营让您的印度受众在上线后保持活跃。',
+    'Revisions included':'含修改',
+    /* Why IFIN */
+    'Why IFIN':'为何选择IFIN','Built in India, built for global publishers':'扎根印度，为全球发行商打造',
+    'Deep Cultural Nuance':'深层文化洞察','We live in South Asia\'s pop culture and know its religious and compliance red lines — your content connects without stepping on cultural traps.':'我们生活在南亚流行文化中，了解其宗教和合规红线 — 您的内容不会触碰文化陷阱。',
+    'Agile Turnaround':'敏捷交付','Pipelines shaped for the release tempo of short dramas and live-ops games — episode drops, patches and events never wait on translation.':'为短剧和live-ops游戏的发布节奏量身打造的流程 — 剧集更新、补丁和活动从不需要等待翻译。',
+    'Enterprise-Grade NDA':'企业级保密协议','Strict NDAs, data masking and encrypted asset handling on every project — your unreleased scripts and builds stay yours.':'每个项目都有严格保密协议、数据脱敏和加密资产处理 — 您未发布的剧本和版本始终归您所有。',
+    'Gamer-Native Linguists':'玩家母语linguist','Our translators are players and binge-watchers themselves — they know the genres, the memes and the vocabulary your audience expects.':'我们的译者本身就是玩家和追剧达人 — 他们了解您的受众期待的类型、梗和词汇。',
+    /* Team */
+    'Our Team':'我们的团队','The people behind your localization':'您本地化背后的团队',
+    'A full-time, in-house team — not a freelancer marketplace. Every language lead is a native speaker based in their language\'s home region.':'全职内部团队 — 不是自由职业者平台。每位语言负责人都是位于其语言母语区的母语者。',
+    'Manager':'经理','Hindi Language Lead':'印地语语言负责人','Marathi Language Lead':'马拉地语语言负责人','Telugu Language Lead':'泰卢固语语言负责人','Gujarati Language Lead':'古吉拉特语语言负责人','Senior Localization Specialist':'高级本地化专家','Player Support Lead':'玩家支持负责人','Community Operations':'社区运营',
+    'Client delivery · EN / ZH':'客户交付 · 英 / 中','Hindi · English':'印地语 · 英语','Marathi · English · Mumbai':'马拉地语 · 英语 · 孟买','Telugu · English · Visakhapatnam':'泰卢固语 · 英语 · 维沙卡帕特南','Gujarati · Hindi · English':'古吉拉特语 · 印地语 · 英语','Localization & QA':'本地化与QA','Support ops · Tooling':'支持运营 · 工具','Discord · WhatsApp':'Discord · WhatsApp',
+    /* FAQ */
+    'FAQ':'常见问题','Common questions':'常见问题',
+    'How fast can you deliver?':'交付速度有多快？','Standard turnaround starts at 24 hours for smaller batches. For ongoing short-drama series or live-ops games we set up a dedicated pipeline matched to your release schedule, so episodes and patches never wait on translation.':'标准交付最快24小时起，适用于较小批次。对于持续短剧系列或live-ops游戏，我们设置与您发布节奏匹配的专属流程，剧集和补丁从不需要等待翻译。',
+    'How do you price projects?':'项目如何定价？','Text localization is priced per word, dubbing per minute of runtime, and player support per seat or per ticket volume. Share your word count or video duration in the quote form and we\'ll return a fixed quote within one business day.':'文本本地化按字数定价，配音按分钟定价，玩家支持按席位或工单量定价。在报价表中分享您的字数或视频时长，我们将在一个工作日内返回固定报价。',
+    'Do you use machine translation?':'你们用机器翻译吗？','Every line is written or fully reviewed by a native human linguist. We use AI to speed up preparation, terminology checks and consistency — which is how we deliver about 40% faster — but nothing ships without native human sign-off.':'每一行都由母语人工linguist撰写或全面审核。我们使用AI加速准备、术语检查和一致性 — 这是我们快40%的原因 — 但没有母语人工签发的内容不会交付。',
+    'Can you handle UI text that breaks game layouts?':'你们能处理破坏游戏布局的UI文本吗？','Yes — this is one of our specialties. Indian scripts render wider and taller than Latin text, so we translate against your character limits, test on real devices during LQA, and flag any string that risks overflowing before release.':'是的 — 这是我们的专长之一。印度文字比拉丁文字更宽更高，因此我们根据您的字符限制进行翻译，在LQA期间在真机上测试，并在发布前标记任何可能溢出的字符串。',
+    'How do you protect unreleased content?':'你们如何保护未发布的内容？','All projects run under strict NDAs. Scripts and builds are handled with data masking and encrypted storage, access is limited to the assigned team, and we can work inside your own systems if you prefer.':'所有项目都在严格保密协议下运行。剧本和版本通过数据脱敏和加密存储处理，访问仅限于指定团队，如果您愿意，我们可以在您自己的系统内工作。',
+    'Which languages and platforms do you cover?':'你们覆盖哪些语言和平台？','Hindi, English[IN], Telugu, Marathi and Gujarati, with native in-house teams for each. We work with short-drama platforms (DramaBox, ShortMax, ReelShort, YouTube Shorts, TikTok) and games across SLG, RPG, card, casual and real-money genres.':'印地语、English[IN]、泰卢固语、马拉地语和古吉拉特语，每种语言都有内部母语团队。我们与短剧平台（DramaBox、ShortMax、ReelShort、YouTube Shorts、TikTok）和SLG、RPG、卡牌、休闲和真钱游戏合作。',
+    /* CTA */
+    'Get a Quote':'获取报价','Tell us about your project':'告诉我们您的项目',
+    'Share a few details and we\'ll come back with a tailored quote and timeline — usually within one business day.':'分享一些详情，我们将返回量身定制的报价和时间线 — 通常在一个工作日内。',
+    'Fixed quote, no hidden costs':'固定报价，无隐藏费用','NDA available before you share any assets':'分享资产前可签保密协议','Free sample translation for larger projects':'大项目免费试译',
+    'Quick contact':'快速联系',
+    'Request a quote':'请求报价','Full Name':'全名','Business Email':'工作邮箱','Service Needed':'所需服务','Target Languages':'目标语言',
+    'Project Details — word count / video duration / timeline':'项目详情 — 字数 / 视频时长 / 时间线',
+    'Short Drama':'短剧','Game L10n':'游戏本地化','Player Support':'玩家支持','All of the above':'以上全部',
+    'Your request goes straight to our team. Prefer email? Write to hello@i-fin.info.':'您的请求将直接发送给我们的团队。也可发邮件至 hello@i-fin.info。',
+    /* Footer */
+    'Services':'服务','Languages':'语言','Company':'公司','Our Team':'我们的团队','Why IFIN':'为何选择IFIN',
+    'India & South Asia localization for short dramas, games and player support.':'印度及南亚短剧、游戏和玩家支持本地化。',
+    '© 2026 IFIN. All rights reserved.':'© 2026 IFIN. 保留所有权利。',
+  };
+
+  function switchLang(lang){
+    document.querySelectorAll('#langEN, #langZH').forEach(function(b){ b.classList.remove('active'); });
+    document.getElementById(lang === 'en' ? 'langEN' : 'langZH').classList.add('active');
+
+    if(lang === 'zh'){
+      document.documentElement.lang = 'zh';
+      document.querySelectorAll('[data-en]').forEach(function(el){
+        var zh = el.getAttribute('data-zh');
+        if(zh) el.textContent = zh;
+      });
+      /* Also swap text-only elements by matching ZH dict */
+      var walker = document.querySelectorAll('h1,h2,h3,h4,p,span,div,button,label,summary,.sec-tag,.lang-note');
+      walker.forEach(function(el){
+        if(el.children.length === 0 || el.tagName === 'SUMMARY'){
+          var txt = el.textContent.trim();
+          if(ZH[txt]) el.textContent = ZH[txt];
+        }
+      });
+    } else {
+      document.documentElement.lang = 'en';
+      document.querySelectorAll('[data-en]').forEach(function(el){
+        var en = el.getAttribute('data-en');
+        if(en) el.textContent = en;
+      });
+      /* Restore from data-en-orig */
+      var walker2 = document.querySelectorAll('h1,h2,h3,h4,p,span,div,button,label,summary,.sec-tag,.lang-note');
+      walker2.forEach(function(el){
+        if(el.children.length === 0 || el.tagName === 'SUMMARY'){
+          var orig = el.getAttribute('data-en-orig');
+          if(orig) el.textContent = orig;
+        }
+      });
+    }
+  }
+
+  /* Store original English text for restoration */
+  (function(){
+    var els = document.querySelectorAll('h1,h2,h3,h4,p,span,div,button,label,summary,.sec-tag,.lang-note');
+    els.forEach(function(el){
+      if(el.children.length === 0 || el.tagName === 'SUMMARY'){
+        var txt = el.textContent.trim();
+        if(txt && !el.getAttribute('data-en-orig')){
+          el.setAttribute('data-en-orig', txt);
+        }
+      }
+    });
+  })();
 </script>
 </body>
 </html>
